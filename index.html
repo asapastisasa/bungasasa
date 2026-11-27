@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloomé Flower Studio | Artisan Florist &amp; Floral Gifts</title>
+  <meta name="description" content="Toko bunga online premium Bloomé Flower Studio. Buket bunga segar, wisuda, ulang tahun, romantis, flower box, dan hampers eksklusif.">
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F1E8',
+            'cream-dark': '#EFE4D6',
+            softpink: '#EBC6CE',
+            'softpink-light': '#F4DCE1',
+            dustyrose: '#B76E79',
+            'dustyrose-dark': '#9E5661',
+            espresso: '#3A2E31',
+            muted: '#6E5D61'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya Kustom Bloomé Flower Studio (60% Cream #F8F1E8, 30% Soft Pink #EBC6CE, 10% Dusty Rose #B76E79) */
+    body {
+      background-color: #F8F1E8;
+      color: #3A2E31;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Glassmorphism & Soft Shadows */
+    .glass-nav {
+      background: rgba(248, 241, 232, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(183, 110, 121, 0.15);
+    }
+
+    .floral-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floral-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -12px rgba(183, 110, 121, 0.22);
+    }
+
+    .floral-img-zoom {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floral-card:hover .floral-img-zoom {
+      transform: scale(1.06);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F1E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #EBC6CE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B76E79;
+    }
+
+    /* Animasi Toast & Modal */
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast {
+      animation: slideInUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-softpink selection:text-espresso">
+
+  <!-- NAVBAR RESPONSIF -->
+  <header class="glass-nav sticky top-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-10 h-10 rounded-full bg-softpink flex items-center justify-center text-dustyrose transition-transform duration-300 group-hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3.5 5 5.5 5 8.5a5 5 0 01-10 0c0-3 2.5-5 5-8.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-6m0 0c-3 0-5.5-1.5-6.5-4m6.5 4c3 0 5.5-1.5 6.5-4" />
+            </svg>
+          </span>
+          <div>
+            <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-espresso block leading-none">Bloomé</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-dustyrose font-semibold block mt-0.5">Flower Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8" aria-label="Navigasi Utama">
+          <a href="#home" class="text-sm font-medium text-espresso hover:text-dustyrose transition-colors">Home</a>
+          <a href="#about" class="text-sm font-medium text-espresso hover:text-dustyrose transition-colors">About</a>
+          <a href="#shop" class="text-sm font-medium text-espresso hover:text-dustyrose transition-colors">Shop</a>
+          <a href="#categories" class="text-sm font-medium text-espresso hover:text-dustyrose transition-colors">Categories</a>
+          <a href="#contact" class="text-sm font-medium text-espresso hover:text-dustyrose transition-colors">Contact</a>
+        </nav>
+
+        <!-- Action Buttons: Cart & Mobile Menu -->
+        <div class="flex items-center gap-3">
+          <button id="open-cart-btn" type="button" aria-label="Buka Keranjang Belanja" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-softpink/70 hover:bg-softpink text-espresso font-medium text-sm transition-all duration-200 active:scale-95">
+            <svg class="w-5 h-5 text-dustyrose" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold text-white bg-dustyrose rounded-full">0</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-full bg-softpink/50 text-espresso hover:bg-softpink transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-softpink px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-espresso hover:bg-softpink/50">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-espresso hover:bg-softpink/50">About</a>
+      <a href="#shop" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-espresso hover:bg-softpink/50">Shop</a>
+      <a href="#categories" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-espresso hover:bg-softpink/50">Categories</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-2xl text-sm font-medium text-espresso hover:bg-softpink/50">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Dekorasi Soft Pink Blob (30% Palette Accent) -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-softpink/50 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-softpink/40 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softpink/70 text-dustyrose text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-dustyrose"></span>
+            Handcrafted Fresh Blooms &bull; Same-Day Delivery
+          </div>
+          
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.12]">
+            Rangkai Cerita Cinta dalam Setiap <span class="italic font-semibold text-dustyrose">Kelopak Segar</span>
+          </h1>
+          
+          <p class="text-muted text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Setiap buket dari Bloomé Flower Studio dirangkai secara artisan menggunakan bunga potong segar pilihan untuk merayakan momen wisuda, ulang tahun, hingga ungkapan kasih yang tak terlupakan.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#shop" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-dustyrose hover:bg-dustyrose-dark text-white font-semibold text-sm tracking-wide shadow-lg shadow-dustyrose/25 transition-all duration-300 active:scale-95">
+              <span>Shop Now</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#categories" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-softpink/60 hover:bg-softpink text-espresso font-semibold text-sm transition-all duration-300">
+              Jelajahi Kategori
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-softpink/80 max-w-md mx-auto lg:mx-0">
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-dustyrose">100%</p>
+              <p class="text-xs text-muted mt-0.5">Bunga Segar Harian</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-dustyrose">2-3 Jam</p>
+              <p class="text-xs text-muted mt-0.5">Pengiriman Ekspres</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl sm:text-3xl font-bold text-dustyrose">4.9/5</p>
+              <p class="text-xs text-muted mt-0.5">2.400+ Pelanggan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-lg lg:max-w-none">
+            <div class="rounded-[2.5rem] overflow-hidden bg-softpink/40 p-3 sm:p-4 shadow-2xl shadow-dustyrose/15">
+              <img 
+                src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=85" 
+                alt="Buket bunga mawar pastel dan peony segar dari Bloomé Flower Studio" 
+                class="w-full h-[380px] sm:h-[480px] object-cover rounded-[2rem]"
+              >
+            </div>
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-5 left-4 sm:left-8 bg-cream/95 backdrop-blur-md border border-softpink px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-full bg-softpink flex items-center justify-center text-dustyrose shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-dustyrose">Gratis Kartu Ucapan</p>
+                <p class="text-sm font-medium text-espresso">Tulis pesan personal di setiap pesanan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES SECTION -->
+  <section id="categories" class="py-16 bg-softpink/35 border-y border-softpink/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dustyrose">Koleksi Kurasi</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-espresso mt-2">Pilih Berdasarkan Momen Spesial</h2>
+        <p class="text-muted text-sm sm:text-base mt-2">Klik kategori di bawah untuk langsung menyaring katalog rangkaian bunga sesuai kebutuhan Anda.</p>
+      </div>
+
+      <div id="category-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+        <!-- Dirender aman oleh app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLER & NEW ARRIVALS HIGHLIGHT + FULL CATALOG -->
+  <section id="shop" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Search / Filter Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dustyrose">Katalog Bloomé</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-espresso mt-1.5">Best Seller &amp; Koleksi Terbaru</h2>
+        </div>
+
+        <!-- Real-Time Search & Quick Tag Filter -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <input 
+              id="search-input" 
+              type="search" 
+              placeholder="Cari mawar, peony, wisuda..." 
+              aria-label="Cari produk bunga"
+              class="w-full pl-11 pr-4 py-3 rounded-full bg-white/90 border border-softpink focus:border-dustyrose focus:outline-none text-sm text-espresso placeholder-muted/70 shadow-sm"
+            >
+            <svg class="w-4 h-4 text-dustyrose absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <select id="badge-filter" aria-label="Filter label koleksi" class="px-4 py-3 rounded-full bg-white/90 border border-softpink focus:border-dustyrose focus:outline-none text-sm text-espresso font-medium shadow-sm cursor-pointer">
+            <option value="all">Semua Label</option>
+            <option value="Best Seller">Best Seller</option>
+            <option value="New Arrival">New Arrival</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar" role="tablist" aria-label="Filter Kategori Produk">
+        <!-- Dirender aman oleh app.js -->
+      </div>
+
+      <!-- Info Hasil Pencarian -->
+      <div class="flex items-center justify-between mb-6 text-sm text-muted">
+        <p id="catalog-status">Menampilkan seluruh rangkaian bunga</p>
+        <button id="reset-filter-btn" type="button" class="hidden text-dustyrose font-semibold hover:underline">Reset Filter</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+        <!-- Dirender aman oleh app.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-softpink/25 rounded-3xl border border-softpink">
+        <p class="font-editorial text-2xl font-bold text-espresso">Rangkaian bunga tidak ditemukan</p>
+        <p class="text-muted text-sm mt-1">Coba gunakan kata kunci lain atau pilih kategori "Semua".</p>
+        <button id="empty-reset-btn" type="button" class="mt-5 px-6 py-2.5 rounded-full bg-dustyrose text-white text-sm font-semibold hover:bg-dustyrose-dark transition-colors">
+          Tampilkan Semua Produk
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" class="py-16 sm:py-24 bg-softpink/30 border-y border-softpink/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <div class="grid grid-cols-2 gap-4">
+            <img 
+              src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" 
+              alt="Florist merangkai bunga segar di meja kerja" 
+              class="w-full h-64 sm:h-80 object-cover rounded-3xl shadow-md"
+            >
+            <img 
+              src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80" 
+              alt="Rangkaian mawar pastel dalam kotak hadiah mewah" 
+              class="w-full h-64 sm:h-80 object-cover rounded-3xl shadow-md mt-6"
+            >
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 space-y-5">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dustyrose">Tentang Bloomé</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+            Seni Merangkai Bunga dengan Sentuhan Hangat &amp; Estetika Modern
+          </h2>
+          <p class="text-muted leading-relaxed text-sm sm:text-base">
+            Berawal dari kecintaan terhadap keindahan botani, <strong>Bloomé Flower Studio</strong> hadir sebagai rumah bagi para pencinta estetika floral. Kami bekerja sama langsung dengan petani bunga dataran tinggi terbaik serta importir bunga premium untuk memastikan setiap tangkai tiba dalam kondisi paling mekar dan harum.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <div class="p-4 rounded-2xl bg-cream border border-softpink">
+              <h3 class="font-editorial text-xl font-bold text-dustyrose">Artisan Wrapping</h3>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Kertas pembungkus tahan air bertekstur lembut dengan pita satin senada.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-cream border border-softpink">
+              <h3 class="font-editorial text-xl font-bold text-dustyrose">Freshness Guarantee</h3>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Dilengkapi flower food &amp; hydration wrap agar bunga segar hingga 5-7 hari.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dustyrose">Cerita Pelanggan</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-espresso mt-2">Kehangatan yang Sampai di Hati</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="p-7 rounded-3xl bg-white/80 border border-softpink shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex text-dustyrose text-sm mb-3" aria-label="Rating 5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="text-sm text-espresso/90 italic leading-relaxed">
+              "Pesan Blush Peony Symphony untuk wisuda sahabatku, hasilnya jauh lebih cantik dari foto! Bunganya wangi banget dan wrapping-nya super rapi."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-softpink/60 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-espresso">Nadia Larasati</p>
+              <p class="text-xs text-muted">Mahasiswi &bull; Jakarta Selatan</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-softpink/60 text-dustyrose font-medium">Graduation</span>
+          </div>
+        </article>
+
+        <article class="p-7 rounded-3xl bg-white/80 border border-softpink shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex text-dustyrose text-sm mb-3" aria-label="Rating 5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="text-sm text-espresso/90 italic leading-relaxed">
+              "Admin sangat responsif lewat WhatsApp. Saya pesan Velvet Rose Hatbox untuk anniversary, dikirim tepat waktu dalam 2 jam dan pasangan saya terharu."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-softpink/60 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-espresso">Raka Pratama</p>
+              <p class="text-xs text-muted">Arsitek &bull; Menteng</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-softpink/60 text-dustyrose font-medium">Flower Box</span>
+          </div>
+        </article>
+
+        <article class="p-7 rounded-3xl bg-white/80 border border-softpink shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex text-dustyrose text-sm mb-3" aria-label="Rating 5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="text-sm text-espresso/90 italic leading-relaxed">
+              "Hampers ulang tahun untuk ibu dikemas elegan sekali, perpaduan warna cream dan dusty rose-nya berkelas. Pasti langganan terus di Bloomé!"
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-softpink/60 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-espresso">Clarissa Wijaya</p>
+              <p class="text-xs text-muted">Content Creator &bull; BSD</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-softpink/60 text-dustyrose font-medium">Hampers</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & STUDIO INFO SECTION -->
+  <section id="contact" class="py-16 bg-softpink/40 border-t border-softpink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2.5rem] bg-cream border border-softpink p-8 sm:p-12 shadow-xl shadow-dustyrose/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dustyrose">Kunjungi Studio Kami</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-espresso">Konsultasi Buket Custom Anda</h2>
+          <p class="text-muted text-sm sm:text-base max-w-xl">
+            Ingin menyesuaikan palet warna bunga atau anggaran khusus untuk acara lamaran dan hadiah korporat? Tim florist kami siap membantu Anda.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-sm">
+            <div>
+              <p class="font-bold text-espresso">Alamat Studio</p>
+              <p class="text-muted mt-0.5">Jl. Senopati No. 88, Kebayoran Baru, Jakarta Selatan 12190</p>
+            </div>
+            <div>
+              <p class="font-bold text-espresso">Jam Operasional</p>
+              <p class="text-muted mt-0.5">Setiap Hari: 08.00 &ndash; 21.00 WIB</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5">
+          <a href="https://wa.me/6281234567890?text=Halo%20Bloom%C3%A9%20Flower%20Studio%2C%20saya%20ingin%20konsultasi%20pesanan%20bunga." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-dustyrose hover:bg-dustyrose-dark text-white font-semibold text-sm transition-all shadow-md">
+            <span>Chat Florist via WhatsApp</span>
+          </a>
+          <a href="https://instagram.com/bloome.flowerstudio" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-softpink/80 hover:bg-softpink text-espresso font-semibold text-sm transition-all">
+            <span>Instagram @bloome.flowerstudio</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-espresso text-cream/90 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-cream/15">
+        <div>
+          <span class="font-editorial text-3xl font-bold text-cream">Bloomé Flower Studio</span>
+          <p class="text-xs text-cream/70 mt-1">Artisan Florist &bull; Handcrafted with Love in Jakarta</p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm text-cream/80">
+          <a href="#home" class="hover:text-softpink transition-colors">Home</a>
+          <a href="#about" class="hover:text-softpink transition-colors">About</a>
+          <a href="#shop" class="hover:text-softpink transition-colors">Shop</a>
+          <a href="#categories" class="hover:text-softpink transition-colors">Categories</a>
+          <a href="#contact" class="hover:text-softpink transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/60 gap-3">
+        <p>&copy; 2026 Bloomé Flower Studio. Seluruh hak cipta dilindungi.</p>
+        <p>Palet Estetika: Cream &bull; Soft Pink &bull; Dusty Rose</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-cream border border-softpink rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl relative animate-toast">
+      <button id="close-product-modal" type="button" aria-label="Tutup Detail Produk" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cream/90 hover:bg-softpink text-espresso flex items-center justify-center shadow-md transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="h-64 md:h-full bg-softpink/30">
+          <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span id="modal-category" class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-softpink/70 text-dustyrose"></span>
+              <span id="modal-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-dustyrose text-white"></span>
+            </div>
+            <h3 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-bold text-espresso"></h3>
+            <p id="modal-price" class="text-xl font-bold text-dustyrose mt-1"></p>
+            <p id="modal-desc" class="text-sm text-muted mt-3 leading-relaxed"></p>
+
+            <div class="mt-4 pt-4 border-t border-softpink/80 space-y-2 text-xs text-espresso">
+              <p><strong class="text-dustyrose">Komposisi Bunga:</strong> <span id="modal-flowers"></span></p>
+              <p><strong class="text-dustyrose">Ukuran Rangkaian:</strong> <span id="modal-size"></span></p>
+              <p><strong class="text-dustyrose">Estimasi Pengiriman:</strong> Same-Day Kurir Instan (2-3 Jam)</p>
+            </div>
+          </div>
+
+          <button id="modal-add-btn" type="button" class="w-full py-3.5 px-6 rounded-full bg-dustyrose hover:bg-dustyrose-dark text-white font-semibold text-sm transition-all shadow-md active:scale-95">
+            + Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER / MODAL KERANJANG BELANJA & CHECKOUT WHATSAPP -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-espresso/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="bg-cream w-full max-w-md h-full flex flex-col shadow-2xl border-l border-softpink">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-softpink flex items-center justify-between bg-softpink/30">
+        <div>
+          <h3 id="cart-drawer-title" class="font-editorial text-2xl font-bold text-espresso">Keranjang Belanja</h3>
+          <p class="text-xs text-muted">Atur jumlah &amp; lengkapi detail pengiriman</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Tutup Keranjang" class="w-9 h-9 rounded-full bg-cream hover:bg-softpink text-espresso flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items-container" class="space-y-3.5">
+          <!-- Dirender aman oleh app.js -->
+        </div>
+
+        <!-- Form Checkout Pengiriman -->
+        <form id="checkout-form" class="pt-5 border-t border-softpink space-y-3.5">
+          <h4 class="font-editorial text-xl font-bold text-espresso">Detail Pengiriman &amp; Kartu Ucapan</h4>
+          
+          <div>
+            <label for="recipient-name" class="block text-xs font-semibold text-espresso mb-1">Nama Penerima *</label>
+            <input id="recipient-name" type="text" required maxlength="80" placeholder="Contoh: Putri Maharani" class="w-full px-4 py-2.5 rounded-xl bg-white border border-softpink focus:border-dustyrose focus:outline-none text-sm">
+          </div>
+
+          <div>
+            <label for="delivery-address" class="block text-xs font-semibold text-espresso mb-1">Alamat Lengkap Pengiriman *</label>
+            <textarea id="delivery-address" rows="2" required maxlength="250" placeholder="Jalan, nomor rumah, kelurahan, patokan..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-softpink focus:border-dustyrose focus:outline-none text-sm"></textarea>
+          </div>
+
+          <div>
+            <label for="delivery-date" class="block text-xs font-semibold text-espresso mb-1">Tanggal &amp; Jam Kirim *</label>
+            <input id="delivery-date" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-softpink focus:border-dustyrose focus:outline-none text-sm">
+          </div>
+
+          <div>
+            <label for="greeting-card" class="block text-xs font-semibold text-espresso mb-1">Isi Kartu Ucapan (Gratis)</label>
+            <textarea id="greeting-card" rows="2" maxlength="200" placeholder="Tuliskan pesan manis untuk penerima..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-softpink focus:border-dustyrose focus:outline-none text-sm"></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-softpink bg-softpink/25 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-muted">Subtotal Pesanan</span>
+          <span id="cart-subtotal" class="font-editorial text-2xl font-bold text-dustyrose">Rp 0</span>
+        </div>
+
+        <button id="whatsapp-checkout-btn" type="button" class="w-full py-3.5 px-6 rounded-full bg-dustyrose hover:bg-dustyrose-dark text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-dustyrose/25 transition-all active:scale-95">
+          <span>Pesan Sekarang via WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER (Non-Blocking UI) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none" aria-live="polite"></div>
+
+  <!-- JAVASCRIPT MODULAR AMAN (ANTI-XSS DENGAN DOM API & textContent) -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Data Kategori (6 Kategori Utama)
+      const CATEGORIES = [
+        { id: 'Semua', label: 'Semua Koleksi', desc: 'Seluruh rangkaian', image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=400&q=80' },
+        { id: 'Bouquet', label: 'Bouquet', desc: 'Hand-tied segar', image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80' },
+        { id: 'Graduation', label: 'Graduation', desc: 'Selebrasi kelulusan', image: 'https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=400&q=80' },
+        { id: 'Birthday', label: 'Birthday', desc: 'Kejutan ulang tahun', image: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=400&q=80' },
+        { id: 'Romantic', label: 'Romantic', desc: 'Ungkapan cinta', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80' },
+        { id: 'Flower Box', label: 'Flower Box', desc: 'Bloom box eksklusif', image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=400&q=80' },
+        { id: 'Hampers', label: 'Hampers', desc: 'Bingkisan spesial', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=400&q=80' }
+      ];
+
+      // Katalog 10 Produk Bunga Asli Berkualitas Tinggi (Unsplash)
+      const PRODUCTS = [
+        {
+          id: 'blm-01',
+          name: 'Blush Peony Symphony',
+          category: 'Bouquet',
+          badge: 'Best Seller',
+          price: 485000,
+          flowers: 'Pink Peony, Soft Pink Rose, Eucalyptus Silver Dollar',
+          size: 'Medium (Tinggi ±48 cm, Lebar ±35 cm)',
+          description: 'Perpaduan romantis kelopak peony merah muda lembut dan mawar taman beraroma manis yang dibalut kertas sutra krem.',
+          image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-02',
+          name: 'Crimson Velvet Romance',
+          category: 'Romantic',
+          badge: 'Best Seller',
+          price: 550000,
+          flowers: '20 Tangkai Mawar Merah Ekuador, Baby Breath, Ruscus',
+          size: 'Large (Tinggi ±55 cm, Lebar ±40 cm)',
+          description: 'Simbol cinta mendalam melalui rangkaian mawar merah beludru premium untuk momen anniversary atau lamaran.',
+          image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-03',
+          name: 'Golden Sunbeam Graduation',
+          category: 'Graduation',
+          badge: 'Best Seller',
+          price: 345000,
+          flowers: 'Bunga Matahari Segar, Chamomile, Pompom Kuning, Caspia',
+          size: 'Medium (Tinggi ±50 cm, Lebar ±34 cm)',
+          description: 'Buket cerah penuh semangat untuk merayakan kelulusan dan langkah baru menuju masa depan gemilang.',
+          image: 'https://images.unsplash.com/photo-1591886960571-74d43a9d4166?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-04',
+          name: 'Dusty Rose Hatbox Luxe',
+          category: 'Flower Box',
+          badge: 'New Arrival',
+          price: 625000,
+          flowers: 'Dusty Rose Avalanche, Lisianthus Putih, Carnation Pastel',
+          size: 'Box Diameter 22 cm, Tinggi Total ±30 cm',
+          description: 'Rangkaian bunga segar dalam kotak beludru eksklusif yang praktis diletakkan di meja tanpa memerlukan vas tambahan.',
+          image: 'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-05',
+          name: 'Pastel Garden Birthday',
+          category: 'Birthday',
+          badge: 'Best Seller',
+          price: 420000,
+          flowers: 'Pink Tulip, Peach Rose, Hydrangea Biru Muda, Waxflower',
+          size: 'Medium (Tinggi ±46 cm, Lebar ±36 cm)',
+          description: 'Kombinasi warna pastel ceria bak taman musim semi untuk menghadirkan senyum hangat di hari ulang tahun orang tersayang.',
+          image: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-06',
+          name: 'Royal Tea & Bloom Hampers',
+          category: 'Hampers',
+          badge: 'New Arrival',
+          price: 750000,
+          flowers: 'Mini Rose Bouquet, Artisan Floral Tea, Scented Soy Candle',
+          size: 'Box Eksklusif 32 x 24 x 14 cm',
+          description: 'Hampers mewah berisi rangkaian bunga segar, teh herbal kelopak mawar, dan lilin aromaterapi beraroma lembut.',
+          image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-07',
+          name: 'Sweet Ivory & Rose Bouquet',
+          category: 'Bouquet',
+          badge: 'New Arrival',
+          price: 395000,
+          flowers: 'Mawar Putih Ivory, Pink Spray Rose, Daun Olive',
+          size: 'Medium (Tinggi ±45 cm, Lebar ±32 cm)',
+          description: 'Kesederhanaan yang anggun dengan dominasi warna putih gading dan sentuhan merah muda lembut.',
+          image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-08',
+          name: 'Scholar Pink Hydrangea',
+          category: 'Graduation',
+          badge: 'New Arrival',
+          price: 460000,
+          flowers: 'Pink Hydrangea Import, Mawar Pink Muda, Pita Satin',
+          size: 'Large (Tinggi ±54 cm, Lebar ±42 cm)',
+          description: 'Buket bervolume penuh dengan kelopak hydrangea rimbun yang tampak memukau saat sesi foto wisuda.',
+          image: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-09',
+          name: 'Secret Admirer Tulip Wrap',
+          category: 'Romantic',
+          badge: 'Best Seller',
+          price: 590000,
+          flowers: '15 Tangkai Tulip Pink Belanda, Eucalyptus',
+          size: 'Medium (Tinggi ±44 cm, Lebar ±28 cm)',
+          description: 'Tulip segar pilihan yang melambangkan kasih sayang tulus dan elegan dalam balutan kertas kraft minimalis.',
+          image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'blm-10',
+          name: 'Amour Acrylic Bloom Box',
+          category: 'Flower Box',
+          badge: 'New Arrival',
+          price: 680000,
+          flowers: 'Pink & Cream Roses, Carnation, Laci Cokelat Artisan',
+          size: 'Box Akrilik 20 x 20 x 22 cm',
+          description: 'Kotak bunga akrilik transparan modern dilengkapi kompartemen khusus berisi praline cokelat premium.',
+          image: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80'
+        }
+      ];
+
+      // State Aplikasi
+      let state = {
+        selectedCategory: 'Semua',
+        selectedBadge: 'all',
+        searchQuery: '',
+        cart: [],
+        activeModalProduct: null
+      };
+
+      const WHATSAPP_NUMBER = '6281234567890';
+
+      // Format Rupiah
+      function formatRupiah(amount) {
+        return 'Rp ' + Number(amount).toLocaleString('id-ID');
+      }
+
+      // Notifikasi Toast Aman (Pengganti alert/confirm)
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium flex items-center gap-2.5 animate-toast ' +
+          (type === 'error'
+            ? 'bg-espresso text-cream border-dustyrose'
+            : 'bg-cream text-espresso border-dustyrose');
+
+        const dot = document.createElement('span');
+        dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (type === 'error' ? 'bg-red-400' : 'bg-dustyrose');
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = message;
+
+        toast.appendChild(dot);
+        toast.appendChild(textSpan);
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      // Render Kartu Kategori (6 Kategori Utama)
+      function renderCategorySection() {
+        const grid = document.getElementById('category-cards-grid');
+        grid.textContent = '';
+
+        const displayCategories = CATEGORIES.filter(c => c.id !== 'Semua');
+        displayCategories.forEach(cat => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'group text-left rounded-3xl bg-cream border border-softpink p-3 hover:border-dustyrose transition-all duration-300 shadow-sm hover:shadow-md focus:outline-none';
+          card.addEventListener('click', () => {
+            state.selectedCategory = cat.id;
+            updateCatalogUI();
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+          });
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'w-full h-28 sm:h-32 rounded-2xl overflow-hidden bg-softpink/40 mb-3';
+
+          const img = document.createElement('img');
+          img.src = cat.image;
+          img.alt = 'Kategori ' + cat.label;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+          imgWrap.appendChild(img);
+
+          const title = document.createElement('h3');
+          title.className = 'font-editorial text-xl font-bold text-espresso group-hover:text-dustyrose transition-colors';
+          title.textContent = cat.label;
+
+          const desc = document.createElement('p');
+          desc.className = 'text-xs text-muted mt-0.5';
+          desc.textContent = cat.desc;
+
+          card.appendChild(imgWrap);
+          card.appendChild(title);
+          card.appendChild(desc);
+          grid.appendChild(card);
+        });
+      }
+
+      // Render Filter Pills Kategori
+      function renderCategoryPills() {
+        const container = document.getElementById('category-pills');
+        container.textContent = '';
+
+        CATEGORIES.forEach(cat => {
+          const isActive = state.selectedCategory === cat.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.textContent = cat.label;
+          btn.className = 'px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200 ' +
+            (isActive
+              ? 'bg-dustyrose text-white shadow-md shadow-dustyrose/20'
+              : 'bg-softpink/50 text-espresso hover:bg-softpink');
+
+          btn.addEventListener('click', () => {
+            state.selectedCategory = cat.id;
+            updateCatalogUI();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      // Filter Produk Berdasarkan Kategori, Badge, dan Kata Kunci Pencarian
+      function getFilteredProducts() {
+        const query = state.searchQuery.trim().toLowerCase();
+        return PRODUCTS.filter(product => {
+          const matchCat = state.selectedCategory === 'Semua' || product.category === state.selectedCategory;
+          const matchBadge = state.selectedBadge === 'all' || product.badge === state.selectedBadge;
+          const matchQuery = !query ||
+            product.name.toLowerCase().includes(query) ||
+            product.category.toLowerCase().includes(query) ||
+            product.flowers.toLowerCase().includes(query) ||
+            product.description.toLowerCase().includes(query);
+          return matchCat && matchBadge && matchQuery;
+        });
+      }
+
+      // Render Grid Produk dengan DOM API Aman (Anti-XSS)
+      function renderProducts() {
+        const grid = document.getElementById('product-grid');
+        const emptyState = document.getElementById('empty-state');
+        const statusEl = document.getElementById('catalog-status');
+        const resetBtn = document.getElementById('reset-filter-btn');
+
+        const filtered = getFilteredProducts();
+        grid.textContent = '';
+
+        const isFiltered = state.selectedCategory !== 'Semua' || state.selectedBadge !== 'all' || state.searchQuery.trim() !== '';
+        resetBtn.classList.toggle('hidden', !isFiltered);
+        statusEl.textContent = 'Menampilkan ' + filtered.length + ' dari ' + PRODUCTS.length + ' rangkaian bunga';
+
+        if (filtered.length === 0) {
+          grid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+
+        filtered.forEach(product => {
+          const card = document.createElement('article');
+          card.className = 'floral-card rounded-[2rem] bg-white/85 border border-softpink overflow-hidden flex flex-col justify-between';
+
+          // Image Wrapper
+          const imgContainer = document.createElement('div');
+          imgContainer.className = 'relative h-64 bg-softpink/30 overflow-hidden cursor-pointer';
+          imgContainer.addEventListener('click', () => openProductModal(product));
+
+          const img = document.createElement('img');
+          img.src = product.image;
+          img.alt = product.name;
+          img.loading = 'lazy';
+          img.className = 'floral-img-zoom w-full h-full object-cover';
+
+          const badge = document.createElement('span');
+          badge.textContent = product.badge;
+          badge.className = 'absolute top-3.5 left-3.5 px-3.5 py-1 rounded-full text-xs font-semibold shadow-sm ' +
+            (product.badge === 'Best Seller'
+              ? 'bg-dustyrose text-white'
+              : 'bg-cream/95 text-espresso border border-softpink');
+
+          imgContainer.appendChild(img);
+          imgContainer.appendChild(badge);
+
+          // Card Content
+          const content = document.createElement('div');
+          content.className = 'p-5 flex-1 flex flex-col justify-between space-y-4';
+
+          const infoTop = document.createElement('div');
+          const catTag = document.createElement('span');
+          catTag.className = 'text-[11px] font-semibold uppercase tracking-wider text-dustyrose';
+          catTag.textContent = product.category;
+
+          const title = document.createElement('h3');
+          title.className = 'font-editorial text-2xl font-bold text-espresso mt-0.5 cursor-pointer hover:text-dustyrose transition-colors';
+          title.textContent = product.name;
+          title.addEventListener('click', () => openProductModal(product));
+
+          const price = document.createElement('p');
+          price.className = 'text-base font-bold text-espresso mt-1.5';
+          price.textContent = formatRupiah(product.price);
+
+          infoTop.appendChild(catTag);
+          infoTop.appendChild(title);
+          infoTop.appendChild(price);
+
+          // Action Buttons
+          const actions = document.createElement('div');
+          actions.className = 'grid grid-cols-2 gap-2.5 pt-2';
+
+          const detailBtn = document.createElement('button');
+          detailBtn.type = 'button';
+          detailBtn.textContent = 'Detail';
+          detailBtn.className = 'py-2.5 px-3 rounded-full bg-softpink/60 hover:bg-softpink text-espresso text-xs font-semibold transition-colors';
+          detailBtn.addEventListener('click', () => openProductModal(product));
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.textContent = '+ Keranjang';
+          addBtn.className = 'py-2.5 px-3 rounded-full bg-dustyrose hover:bg-dustyrose-dark text-white text-xs font-semibold transition-all active:scale-95';
+          addBtn.addEventListener('click', () => addToCart(product.id));
+
+          actions.appendChild(detailBtn);
+          actions.appendChild(addBtn);
+
+          content.appendChild(infoTop);
+          content.appendChild(actions);
+
+          card.appendChild(imgContainer);
+          card.appendChild(content);
+          grid.appendChild(card);
+        });
+      }
+
+      function updateCatalogUI() {
+        renderCategoryPills();
+        renderProducts();
+      }
+
+      // Modal Detail Produk
+      function openProductModal(product) {
+        state.activeModalProduct = product;
+        document.getElementById('modal-image').src = product.image;
+        document.getElementById('modal-image').alt = product.name;
+        document.getElementById('modal-category').textContent = product.category;
+        document.getElementById('modal-badge').textContent = product.badge;
+        document.getElementById('modal-title').textContent = product.name;
+        document.getElementById('modal-price').textContent = formatRupiah(product.price);
+        document.getElementById('modal-desc').textContent = product.description;
+        document.getElementById('modal-flowers').textContent = product.flowers;
+        document.getElementById('modal-size').textContent = product.size;
+
+        document.getElementById('product-modal').classList.remove('hidden');
+      }
+
+      function closeProductModal() {
+        document.getElementById('product-modal').classList.add('hidden');
+        state.activeModalProduct = null;
+      }
+
+      // Manajemen Keranjang Belanja
+      function addToCart(productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+
+        const existing = state.cart.find(item => item.product.id === productId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ product, qty: 1 });
+        }
+
+        renderCart();
+        showToast(product.name + ' ditambahkan ke keranjang');
+      }
+
+      function updateCartQty(productId, delta) {
+        const idx = state.cart.findIndex(item => item.product.id === productId);
+        if (idx === -1) return;
+
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function removeCartItem(productId) {
+        state.cart = state.cart.filter(item => item.product.id !== productId);
+        renderCart();
+        showToast('Item dihapus dari keranjang');
+      }
+
+      function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const badge = document.getElementById('cart-badge');
+        const subtotalEl = document.getElementById('cart-subtotal');
+
+        const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + (item.product.price * item.qty), 0);
+
+        badge.textContent = String(totalItems);
+        subtotalEl.textContent = formatRupiah(subtotal);
+        container.textContent = '';
+
+        if (state.cart.length === 0) {
+          const emptyBox = document.createElement('div');
+          emptyBox.className = 'text-center py-8 px-4 rounded-2xl bg-softpink/30 border border-softpink';
+          const p = document.createElement('p');
+          p.className = 'text-sm font-medium text-muted';
+          p.textContent = 'Keranjang belanja Anda masih kosong. Pilih buket favorit Anda terlebih dahulu.';
+          emptyBox.appendChild(p);
+          container.appendChild(emptyBox);
+          return;
+        }
+
+        state.cart.forEach(({ product, qty }) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-softpink';
+
+          const img = document.createElement('img');
+          img.src = product.image;
+          img.alt = product.name;
+          img.className = 'w-16 h-16 rounded-xl object-cover shrink-0';
+
+          const info = document.createElement('div');
+          info.className = 'flex-1 min-w-0';
+
+          const name = document.createElement('h4');
+          name.className = 'text-sm font-bold text-espresso truncate';
+          name.textContent = product.name;
+
+          const price = document.createElement('p');
+          price.className = 'text-xs font-semibold text-dustyrose mt-0.5';
+          price.textContent = formatRupiah(product.price * qty);
+
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-2 mt-2';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.type = 'button';
+          minusBtn.textContent = '-';
+          minusBtn.ariaLabel = 'Kurangi jumlah';
+          minusBtn.className = 'w-6 h-6 rounded-full bg-softpink/70 hover:bg-softpink text-espresso font-bold text-xs flex items-center justify-center';
+          minusBtn.addEventListener('click', () => updateCartQty(product.id, -1));
+
+          const qtyText = document.createElement('span');
+          qtyText.className = 'text-xs font-bold text-espresso min-w-[20px] text-center';
+          qtyText.textContent = String(qty);
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.textContent = '+';
+          plusBtn.ariaLabel = 'Tambah jumlah';
+          plusBtn.className = 'w-6 h-6 rounded-full bg-softpink/70 hover:bg-softpink text-espresso font-bold text-xs flex items-center justify-center';
+          plusBtn.addEventListener('click', () => updateCartQty(product.id, 1));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.textContent = 'Hapus';
+          delBtn.className = 'ml-auto text-[11px] text-muted hover:text-dustyrose underline';
+          delBtn.addEventListener('click', () => removeCartItem(product.id));
+
+          controls.appendChild(minusBtn);
+          controls.appendChild(qtyText);
+          controls.appendChild(plusBtn);
+          controls.appendChild(delBtn);
+
+          info.appendChild(name);
+          info.appendChild(price);
+          info.appendChild(controls);
+
+          row.appendChild(img);
+          row.appendChild(info);
+          container.appendChild(row);
+        });
+      }
+
+      // Checkout Terintegrasi WhatsApp dengan Validasi Ketat
+      function handleWhatsAppCheckout() {
+        if (state.cart.length === 0) {
+          showToast('Keranjang masih kosong. Tambahkan bunga terlebih dahulu.', 'error');
+          return;
+        }
+
+        const recipient = document.getElementById('recipient-name').value.trim();
+        const address = document.getElementById('delivery-address').value.trim();
+        const date = document.getElementById('delivery-date').value.trim();
+        const cardNote = document.getElementById('greeting-card').value.trim();
+
+        if (!recipient || !address || !date) {
+          showToast('Mohon lengkapi Nama Penerima, Alamat, dan Tanggal Kirim.', 'error');
+          return;
+        }
+
+        const lines = [
+          'Halo *Bloomé Flower Studio*, saya ingin memesan rangkaian bunga:',
+          ''
+        ];
+
+        let subtotal = 0;
+        state.cart.forEach((item, index) => {
+          const lineTotal = item.product.price * item.qty;
+          subtotal += lineTotal;
+          lines.push((index + 1) + '. ' + item.product.name + ' (' + item.qty + 'x) - ' + formatRupiah(lineTotal));
+        });
+
+        lines.push('');
+        lines.push('*Total Pembayaran:* ' + formatRupiah(subtotal));
+        lines.push('---------------------------');
+        lines.push('*Nama Penerima:* ' + recipient);
+        lines.push('*Alamat Kirim:* ' + address);
+        lines.push('*Tanggal Kirim:* ' + date);
+        lines.push('*Kartu Ucapan:* ' + (cardNote || '-'));
+        lines.push('');
+        lines.push('Mohon konfirmasi ketersediaan & nomor rekening pembayaran. Terima kasih!');
+
+        const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      // Event Listeners Inisialisasi
+      document.addEventListener('DOMContentLoaded', () => {
+        // Set default tanggal kirim minimal hari ini
+        const dateInput = document.getElementById('delivery-date');
+        if (dateInput) {
+          const today = new Date().toISOString().split('T')[0];
+          dateInput.min = today;
+          dateInput.value = today;
+        }
+
+        renderCategorySection();
+        updateCatalogUI();
+        renderCart();
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Search & Filter Listeners
+        document.getElementById('search-input').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderProducts();
+        });
+
+        document.getElementById('badge-filter').addEventListener('change', (e) => {
+          state.selectedBadge = e.target.value;
+          renderProducts();
+        });
+
+        const resetFilters = () => {
+          state.selectedCategory = 'Semua';
+          state.selectedBadge = 'all';
+          state.searchQuery = '';
+          document.getElementById('search-input').value = '';
+          document.getElementById('badge-filter').value = 'all';
+          updateCatalogUI();
+        };
+
+        document.getElementById('reset-filter-btn').addEventListener('click', resetFilters);
+        document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+
+        // Modal Detail Events
+        document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'product-modal') closeProductModal();
+        });
+        document.getElementById('modal-add-btn').addEventListener('click', () => {
+          if (state.activeModalProduct) {
+            addToCart(state.activeModalProduct.id);
+            closeProductModal();
+          }
+        });
+
+        // Cart Drawer Events
+        const cartDrawer = document.getElementById('cart-drawer');
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+          cartDrawer.classList.remove('hidden');
+        });
+        document.getElementById('close-cart-btn').addEventListener('click', () => {
+          cartDrawer.classList.add('hidden');
+        });
+        cartDrawer.addEventListener('click', (e) => {
+          if (e.target.id === 'cart-drawer') cartDrawer.classList.add('hidden');
+        });
+
+        // WhatsApp Checkout Event
+        document.getElementById('whatsapp-checkout-btn').addEventListener('click', handleWhatsAppCheckout);
+
+        // Tutup modal/drawer dengan tombol Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeProductModal();
+            cartDrawer.classList.add('hidden');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
